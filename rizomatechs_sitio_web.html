@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Rizomatechs: educación y recursos digitales para aprender, desarrollar habilidades y llevar tus ideas más lejos.">
+  <meta name="theme-color" content="#101827">
+  <title>Rizomatechs | Educación y recursos digitales</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172033;
+      --muted: #627086;
+      --navy: #101827;
+      --navy-2: #17243a;
+      --paper: #f7f8fc;
+      --white: #fff;
+      --line: #e6eaf1;
+      --teal: #26c6a6;
+      --teal-dark: #087f70;
+      --violet: #8b7cf6;
+      --gold: #f2bd62;
+      --radius: 22px;
+      --shadow: 0 18px 55px rgba(18, 32, 54, .10);
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink); background: var(--paper); line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+    .container { width: min(var(--max), calc(100% - 44px)); margin-inline: auto; }
+    .site-header {
+      position: sticky; top: 0; z-index: 20; background: rgba(16,24,39,.94);
+      backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,.09);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; color: white; font-weight: 800; letter-spacing: -.04em; font-size: 1.2rem; }
+    .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; background: linear-gradient(135deg,var(--teal),#7be0c6); color: var(--navy); }
+    .brand-mark svg { width: 25px; height: 25px; }
+    .nav-links { display: flex; align-items: center; gap: 28px; color: #c5cfdd; font-size: .92rem; }
+    .nav-links a:hover { color: white; }
+    .nav-cta, .btn { display: inline-flex; justify-content: center; align-items: center; gap: 9px; min-height: 48px; padding: 0 20px; border-radius: 999px; font-weight: 750; transition: transform .2s, background .2s, box-shadow .2s; }
+    .nav-cta, .btn-primary { background: var(--teal); color: #08251f; }
+    .nav-cta:hover, .btn:hover { transform: translateY(-2px); }
+    .menu-toggle { display: none; border: 1px solid rgba(255,255,255,.2); background: transparent; color: white; border-radius: 12px; padding: 9px 12px; font: inherit; }
+    .hero { overflow: hidden; position: relative; background: radial-gradient(circle at 78% 28%,rgba(38,198,166,.18),transparent 27%), radial-gradient(circle at 92% 88%,rgba(139,124,246,.20),transparent 28%), var(--navy); color: white; padding: 92px 0 100px; }
+    .hero::before { content:""; position:absolute; inset:0; opacity:.14; pointer-events:none; background-image: linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px); background-size:48px 48px; mask-image:linear-gradient(90deg,transparent,#000); }
+    .hero-grid { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 58px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: #8ce8d5; text-transform: uppercase; letter-spacing: .14em; font-size: .75rem; font-weight: 800; }
+    .eyebrow::before { content:""; width: 24px; height: 2px; background: var(--teal); }
+    h1 { margin: 20px 0 22px; max-width: 700px; font-size: clamp(2.7rem,5.4vw,5rem); line-height: 1.04; letter-spacing: -.065em; }
+    h1 span { color: #75dec7; }
+    .hero-copy { max-width: 590px; color: #c3cede; font-size: 1.12rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 32px; }
+    .btn-secondary { border: 1px solid rgba(255,255,255,.25); color: white; background: rgba(255,255,255,.05); }
+    .hero-note { margin-top: 22px; color: #9eacc0; font-size: .85rem; }
+    .visual { min-height: 420px; position: relative; display: grid; place-items: center; }
+    .orbit { position: absolute; width: min(100%,430px); aspect-ratio: 1; border: 1px solid rgba(135,225,208,.22); border-radius: 50%; }
+    .orbit::before, .orbit::after { content:""; position:absolute; border:1px solid rgba(135,225,208,.18); border-radius:50%; inset: 12%; }
+    .orbit::after { inset: 25%; }
+    .hub { position: relative; z-index: 2; width: 180px; aspect-ratio: 1; display:grid; place-items:center; border-radius: 38px; transform: rotate(-8deg); background: linear-gradient(145deg,#2bd0af,#147f79); box-shadow: 0 25px 75px rgba(38,198,166,.27); }
+    .hub-inner { transform: rotate(8deg); text-align:center; color:#092b27; font-weight:900; letter-spacing:-.05em; font-size:1.45rem; }
+    .hub-inner small { display:block; font-size:.67rem; letter-spacing:.12em; text-transform:uppercase; }
+    .node { position:absolute; z-index:3; display:flex; align-items:center; gap:9px; padding:12px 15px; border:1px solid rgba(255,255,255,.14); border-radius:15px; color:#eaf4f7; background:rgba(30,45,67,.9); box-shadow:0 14px 34px rgba(0,0,0,.2); font-size:.84rem; font-weight:700; }
+    .node span { width:30px; height:30px; display:grid; place-items:center; border-radius:10px; background:rgba(38,198,166,.15); color:#79e2cc; }
+    .node-one { top:12%; left:2%; } .node-two { top:22%; right:-2%; } .node-three { bottom:17%; left:0; } .node-four { bottom:9%; right:1%; }
+    .section { padding: 92px 0; }
+    .section-heading { max-width: 690px; margin-bottom: 42px; }
+    .kicker { color: var(--teal-dark); text-transform: uppercase; font-weight: 850; letter-spacing: .14em; font-size: .74rem; }
+    h2 { margin: 12px 0 14px; font-size: clamp(2rem,3.7vw,3.25rem); line-height:1.1; letter-spacing:-.055em; }
+    .section-heading p { margin:0; color:var(--muted); font-size:1.05rem; }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .card { background:white; border:1px solid var(--line); border-radius:var(--radius); padding:28px; box-shadow:0 8px 28px rgba(18,32,54,.035); }
+    .card-icon { width:52px; height:52px; display:grid; place-items:center; border-radius:16px; background:#e8faf5; color:var(--teal-dark); font-size:1.4rem; }
+    .card h3 { margin:20px 0 8px; font-size:1.18rem; letter-spacing:-.025em; }
+    .card p { margin:0; color:var(--muted); font-size:.96rem; }
+    .about { background:#edf2f7; }
+    .about-grid { display:grid; grid-template-columns:.9fr 1.1fr; gap:70px; align-items:center; }
+    .about-art { min-height:340px; position:relative; overflow:hidden; border-radius:30px; background:linear-gradient(145deg,#14233a,#233b55); display:grid; place-items:center; }
+    .about-art::before { content:""; position:absolute; width:270px; height:270px; border:1px solid rgba(117,222,199,.5); border-radius:50%; box-shadow:0 0 0 35px rgba(117,222,199,.05),0 0 0 70px rgba(117,222,199,.04); }
+    .about-symbol { z-index:1; color:#7ce1ca; font-size:6rem; font-weight:300; }
+    .about-copy p { color:var(--muted); }
+    .principles { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:26px; }
+    .principle { display:flex; gap:10px; align-items:flex-start; font-weight:700; font-size:.92rem; }
+    .check { color:var(--teal-dark); font-weight:900; }
+    .process-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; counter-reset:step; }
+    .step { padding:26px 24px; border-top:2px solid var(--teal); background:white; border-radius:0 0 18px 18px; }
+    .step::before { counter-increment:step; content:"0" counter(step); color:var(--teal-dark); font-size:.8rem; font-weight:900; letter-spacing:.12em; }
+    .step h3 { margin:13px 0 7px; } .step p { margin:0; color:var(--muted); font-size:.94rem; }
+    .contact { background:var(--navy); color:white; padding:78px 0; }
+    .contact-grid { display:flex; justify-content:space-between; align-items:center; gap:32px; }
+    .contact h2 { max-width:650px; margin-bottom:12px; }
+    .contact p { color:#b7c4d5; margin:0; }
+    .contact .btn { flex-shrink:0; }
+    footer { background:#0b1220; color:#9ba9bb; padding:26px 0; font-size:.88rem; }
+    .footer-row { display:flex; justify-content:space-between; align-items:center; gap:18px; }
+    .footer-brand { color:white; font-weight:800; }
+    .whatsapp-float { position:fixed; z-index:15; right:22px; bottom:22px; width:58px; height:58px; display:grid; place-items:center; border-radius:50%; background:#25d366; color:#063c20; box-shadow:0 12px 28px rgba(0,0,0,.2); }
+    .whatsapp-float svg { width:28px; height:28px; }
+    @media (max-width:850px) {
+      .hero-grid,.about-grid { grid-template-columns:1fr; gap:28px; }
+      .hero { padding:70px 0 65px; }
+      .visual { min-height:360px; }
+      .orbit { width:340px; }
+      .cards,.process-grid { grid-template-columns:1fr 1fr; }
+      .about-grid { gap:35px; }
+      .about-art { min-height:270px; }
+    }
+    @media (max-width:620px) {
+      .container { width:min(var(--max),calc(100% - 34px)); }
+      .nav { min-height:68px; }
+      .menu-toggle { display:block; }
+      .nav-links { display:none; position:absolute; top:68px; left:0; right:0; padding:18px 22px 22px; background:#101827; flex-direction:column; align-items:stretch; gap:16px; border-top:1px solid rgba(255,255,255,.1); }
+      .nav-links.open { display:flex; }
+      .nav-cta { text-align:center; }
+      .hero { padding:62px 0 55px; }
+      h1 { font-size:clamp(2.55rem,12vw,3.8rem); }
+      .hero-copy { font-size:1rem; }
+      .visual { min-height:300px; transform:scale(.9); margin:-8px -15px; }
+      .orbit { width:300px; }
+      .hub { width:135px; border-radius:29px; }
+      .hub-inner { font-size:1.15rem; }
+      .node { padding:9px 10px; font-size:.72rem; }
+      .node span { width:25px; height:25px; }
+      .node-one { left:-2%; } .node-two { right:-4%; }
+      .section { padding:68px 0; }
+      .cards,.process-grid { grid-template-columns:1fr; }
+      .card { padding:24px; }
+      .principles { grid-template-columns:1fr; }
+      .contact-grid { align-items:flex-start; flex-direction:column; }
+      .footer-row { align-items:flex-start; flex-direction:column; }
+      .whatsapp-float { width:54px; height:54px; right:16px; bottom:16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior:auto; }
+      *,*::before,*::after { transition-duration:.01ms !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#inicio" aria-label="Rizomatechs, inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M16 16V5M16 16L7 9M16 16L25 9M16 16L7 25M16 16L25 25M16 16V28" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="5" r="2.2" fill="currentColor"/><circle cx="7" cy="9" r="2.2" fill="currentColor"/><circle cx="25" cy="9" r="2.2" fill="currentColor"/><circle cx="7" cy="25" r="2.2" fill="currentColor"/><circle cx="25" cy="25" r="2.2" fill="currentColor"/><circle cx="16" cy="28" r="2.2" fill="currentColor"/></svg>
+        </span>
+        rizomatechs
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menú</button>
+      <nav class="nav-links" id="nav-links" aria-label="Navegación principal">
+        <a href="#soluciones">Qué ofrecemos</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#metodo">Cómo empezar</a>
+        <a class="nav-cta" href="https://wa.me/59177987297?text=Hola%20Rizomatechs%2C%20quiero%20conocer%20sus%20recursos%20educativos.">Contactar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Educación que conecta ideas</div>
+          <h1>Aprende hoy.<br><span>Construye lo que sigue.</span></h1>
+          <p class="hero-copy">En Rizomatechs acercamos la educación y los recursos digitales a personas que quieren aprender, desarrollar habilidades y convertir sus ideas en nuevas oportunidades.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://wa.me/59177987297?text=Hola%20Rizomatechs%2C%20quiero%20recibir%20informaci%C3%B3n.">Hablemos por WhatsApp <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-secondary" href="#soluciones">Conoce lo que hacemos</a>
+          </div>
+          <p class="hero-note">Desde Santa Cruz de la Sierra, Bolivia.</p>
+        </div>
+        <div class="visual" aria-label="Ilustración conceptual de aprendizaje conectado">
+          <div class="orbit"></div>
+          <div class="hub"><div class="hub-inner">rizoma<small>ideas en conexión</small></div></div>
+          <div class="node node-one"><span>✦</span> Aprendizaje</div>
+          <div class="node node-two"><span>⌘</span> Tecnología</div>
+          <div class="node node-three"><span>▤</span> Recursos</div>
+          <div class="node node-four"><span>↗</span> Crecimiento</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="soluciones">
+      <div class="container">
+        <div class="section-heading">
+          <div class="kicker">Qué ofrecemos</div>
+          <h2>Conocimiento práctico para seguir creciendo.</h2>
+          <p>Explora nuestras líneas de educación y contenidos digitales. Escríbenos para conocer los materiales disponibles y encontrar el recurso adecuado para tu objetivo.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">▤</div>
+            <h3>Libros y guías digitales</h3>
+            <p>Materiales de consulta y aprendizaje diseñados para acercarte conocimientos de forma clara y práctica.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">✦</div>
+            <h3>Capacitación y aprendizaje</h3>
+            <p>Contenidos educativos para explorar nuevas habilidades y avanzar paso a paso en tus proyectos.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">⌘</div>
+            <h3>Recursos digitales</h3>
+            <p>Herramientas y contenidos digitales que pueden acompañarte en tus actividades personales y profesionales.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" id="nosotros">
+      <div class="container about-grid">
+        <div class="about-art" aria-hidden="true"><div class="about-symbol">✳</div></div>
+        <div class="about-copy">
+          <div class="kicker">La idea detrás de Rizomatechs</div>
+          <h2>El conocimiento crece cuando las ideas se conectan.</h2>
+          <p>Un rizoma es una red de conexiones que se expande en distintas direcciones. Esa idea inspira a Rizomatechs: acercar educación, tecnología y recursos digitales para que cada persona pueda construir su propio camino de aprendizaje.</p>
+          <div class="principles">
+            <div class="principle"><span class="check">✓</span><span>Aprendizaje accesible y claro</span></div>
+            <div class="principle"><span class="check">✓</span><span>Recursos digitales útiles</span></div>
+            <div class="principle"><span class="check">✓</span><span>Curiosidad e innovación</span></div>
+            <div class="principle"><span class="check">✓</span><span>Conocimiento en evolución</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="metodo">
+      <div class="container">
+        <div class="section-heading">
+          <div class="kicker">Empieza aquí</div>
+          <h2>Encontrar tu próximo recurso es sencillo.</h2>
+          <p>Cuéntanos qué quieres aprender y te orientaremos sobre los recursos disponibles.</p>
+        </div>
+        <div class="process-grid">
+          <article class="step"><h3>Cuéntanos tu objetivo</h3><p>Escríbenos y comparte el tema o la habilidad que te interesa desarrollar.</p></article>
+          <article class="step"><h3>Conoce las opciones</h3><p>Te compartiremos información sobre los materiales y recursos relacionados que estén disponibles.</p></article>
+          <article class="step"><h3>Elige cómo avanzar</h3><p>Selecciona el recurso que mejor responda a tus necesidades y continúa aprendiendo.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contacto">
+      <div class="container contact-grid">
+        <div>
+          <div class="eyebrow">Conectemos</div>
+          <h2>Tu próximo aprendizaje puede empezar con una conversación.</h2>
+          <p>Estamos en Santa Cruz de la Sierra, Bolivia. Escríbenos por WhatsApp.</p>
+        </div>
+        <a class="btn btn-primary" href="https://wa.me/59177987297?text=Hola%20Rizomatechs%2C%20quiero%20hacer%20una%20consulta.">Contactar ahora <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div><span class="footer-brand">rizomatechs</span> · Educación y recursos digitales</div>
+      <div>Santa Cruz de la Sierra, Bolivia · <a href="mailto:rizomatechs@gmail.com">rizomatechs@gmail.com</a></div>
+      <div>© <span id="year">2026</span> Rizomatechs</div>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/59177987297?text=Hola%20Rizomatechs%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n." aria-label="Contactar a Rizomatechs por WhatsApp">
+    <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.04 3C8.9 3 3.1 8.78 3.1 15.9c0 2.27.6 4.48 1.75 6.42L3 29l6.86-1.8a12.95 12.95 0 0 0 6.18 1.57h.01c7.13 0 12.93-5.79 12.94-12.91A12.85 12.85 0 0 0 25.2 6.7 12.85 12.85 0 0 0 16.04 3Zm0 23.58h-.01c-1.9 0-3.77-.51-5.4-1.48l-.39-.23-4.07 1.07 1.09-3.97-.25-.41a10.7 10.7 0 0 1-1.64-5.66c0-5.9 4.8-10.7 10.7-10.7 2.86 0 5.55 1.12 7.57 3.14a10.63 10.63 0 0 1 3.13 7.57c0 5.9-4.8 10.68-10.73 10.68Zm5.88-8.01c-.32-.16-1.9-.94-2.2-1.05-.3-.1-.51-.16-.73.16-.21.32-.84 1.05-1.03 1.27-.19.21-.38.24-.7.08-.32-.16-1.35-.5-2.57-1.59-.95-.84-1.59-1.88-1.78-2.2-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.1-.21.05-.4-.03-.56-.08-.16-.73-1.75-1-2.4-.26-.63-.53-.55-.73-.56h-.62c-.21 0-.56.08-.86.4-.3.32-1.13 1.1-1.13 2.69s1.16 3.12 1.32 3.34c.16.21 2.28 3.48 5.53 4.88.77.33 1.37.53 1.84.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.54.27-.75.27-1.4.19-1.53-.08-.13-.29-.21-.61-.37Z"/></svg>
+  </a>
+
+  <script>
+    const toggle = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('#nav-links');
+    toggle.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }));
+    document.querySelector('#year').textContent = String(new Date().getFullYear());
+  </script>
+</body>
+</html>
